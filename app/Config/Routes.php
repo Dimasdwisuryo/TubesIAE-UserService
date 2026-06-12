@@ -1,0 +1,14 @@
+<?php
+
+use CodeIgniter\Router\RouteCollection;
+
+/** @var RouteCollection $routes */
+$routes->get('/', 'Home::index');
+$routes->resource('users', [
+    'controller' => 'UserController'
+]);
+
+$routes->post(
+    'users/deduct-balance/(:num)',
+    'UserController::deductBalance/$1'
+);
